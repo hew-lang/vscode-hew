@@ -1,5 +1,13 @@
 # Change Log
 
+## [1.11.3] - 2026-12-02
+
+### Changed
+
+- Bundle Hew v0.11.3 for Linux x64 and arm64, macOS arm64, and Windows x64.
+- Signature help for `shutdown` shows the optional `within: duration` and `code: i64` parameters. Compiler diagnostics show where a numeric literal exceeds the type selected by its use.
+- Workspace symbol search finds unsaved files even when their parent directory has yet to be created or the workspace path uses a filesystem alias.
+
 ## [1.11.2] - 2026-11-23
 
 ### Changed
