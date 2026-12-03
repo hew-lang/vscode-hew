@@ -1,18 +1,11 @@
 # Packages the extension for every platform and publishes it to the Visual
 # Studio Marketplace when a v* tag is pushed.
 #
-# Each .vsix bundles the Hew SDK from the hew release archives pinned in
-# hew-release.sha256. Publishing authenticates with Microsoft Entra ID
-# through GitHub OIDC (`vsce publish --azure-credential`): a user-assigned
-# managed identity trusts this repo's `vs-marketplace` environment, and that
-# identity is a Contributor on the `hew-lang` publisher. No personal access
-# token exists. The environment holds the identity's IDs as variables and
-# requires approval before the publish job runs.
+# Each .vsix bundles the Hew SDK from the archives pinned in hew-release.sha256.
+# Marketplace Trusted Publishing uses GitHub OIDC after approval in the
+# vs-marketplace environment.
 #
-# Manual runs never publish:
-#   mode=package  packages all five targets (the dry run)
-#   mode=identity prints the managed identity's Marketplace ID, which is
-#                 what gets added as a member of the publisher
+# Manual runs either package all four targets or verify the token exchange.
 
 name: Release
 
@@ -24,7 +17,7 @@ on:
       mode:
         description: What to run
         type: choice
-        options: [package, identity]
+        options: [package, verify]
         default: package
 
 permissions:
@@ -111,23 +104,8 @@ jobs:
     environment: vs-marketplace
     permissions:
       contents: read
-      id-token: write # Entra ID federated credential
+      id-token: write
     steps:
-      - name: Require the managed identity configuration
-        env:
-          AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
-          AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
-          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-        run: |
-          missing=0
-          for name in AZURE_CLIENT_ID AZURE_TENANT_ID AZURE_SUBSCRIPTION_ID; do
-            if [ -z "${!name}" ]; then
-              echo "::error::environment variable $name is not set on the vs-marketplace environment"
-              missing=1
-            fi
-          done
-          exit "$missing"
-
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           persist-credentials: false
@@ -145,15 +123,6 @@ jobs:
           path: vsix
           merge-multiple: true
 
-      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
-        with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
-          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-
-      - name: Check the identity can publish as hew-lang
-        run: npx vsce verify-pat --azure-credential hew-lang
-
       - name: Publish
         run: |
           shopt -s nullglob
@@ -162,28 +131,38 @@ jobs:
             echo "::error::expected 4 platform packages, found ${#packages[@]}"
             exit 1
           fi
-          npx vsce publish --azure-credential --packagePath "${packages[@]}"
+          npx vsce publish --oidc --packagePath "${packages[@]}"
 
-  identity:
-    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'identity'
+  verify:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     environment: vs-marketplace
     permissions:
       contents: read
-      id-token: write # Entra ID federated credential
+      id-token: write
     steps:
-      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
-          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          persist-credentials: false
 
-      # 499b84ac-1321-427f-aa17-267ca6975798 is the Azure DevOps resource that
-      # the Marketplace accepts tokens for.
-      - name: Print the Marketplace member ID
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+
+      - run: npm ci --ignore-scripts
+
+      # vsce has no OIDC verification command. Use its token exchange without uploading a VSIX.
+      - name: Verify Marketplace Trusted Publishing
         run: |
-          id=$(az rest -u https://app.vssps.visualstudio.com/_apis/profile/profiles/me \
-            --resource 499b84ac-1321-427f-aa17-267ca6975798 --query id -o tsv)
-          echo "Add this ID as a Contributor on the hew-lang publisher: $id"
-          echo "Marketplace member ID: \`$id\`" >> "$GITHUB_STEP_SUMMARY"
+          node <<'NODE'
+          const { publisher } = require('./package.json');
+          const { getOIDCCredential } = require('@vscode/vsce/out/oidc');
+          getOIDCCredential(publisher).then(() => {
+            console.log(`Marketplace accepted the GitHub OIDC token for ${publisher}.`);
+          }).catch(error => {
+            console.error(error.message);
+            process.exitCode = 1;
+          });
+          NODE
