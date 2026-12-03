@@ -1,59 +1,38 @@
 # Publishing to the Visual Studio Marketplace
 
-`.github/workflows/release.yml` publishes on a `vX.Y.Z` tag. It follows
-Microsoft's
-[secure automated publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#secure-automated-publishing-to-visual-studio-marketplace)
-guidance, adapted from Azure Pipelines to GitHub Actions: a user-assigned
-managed identity in Microsoft Entra ID trusts this repository's
-`vs-marketplace` environment through a federated credential, the identity is a
-Contributor on the `hew-lang` publisher, and `vsce publish --azure-credential`
-uses the token `azure/login` obtains. There is no personal access token
-(Marketplace PATs retire on 1 December 2026).
+The Release workflow uses [Marketplace Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing).
+`vsce publish --oidc` exchanges the GitHub Actions identity for a short-lived
+Marketplace credential and uploads the four platform packages.
 
 ## One-time setup
 
-1. **Create the identity.** Azure portal → Managed Identities → Create.
-   Subscription: yours. Resource group: new, `hew-publishing`. Name:
-   `vscode-hew-publisher`. After creation, note from its Overview the
-   **Client ID**, and the **Tenant ID** and **Subscription ID**.
-2. **Give it Reader.** Resource group `hew-publishing` → Access control (IAM)
-   → Add role assignment → Reader → Members: Managed identity →
-   `vscode-hew-publisher`.
-3. **Trust this repository.** `vscode-hew-publisher` → Settings → Federated
-   credentials → Add credential → scenario "GitHub Actions deploying Azure
-   resources":
-   - Organization `hew-lang`, Repository `vscode-hew`
-   - Entity type **Environment**, environment name `vs-marketplace`
-   - Name `github-vs-marketplace`
+1. In GitHub, open Settings → Environments → `vs-marketplace`. Set required
+   reviewers and select the `main` branch and `v*` tag deployment rules.
+2. In [publisher management](https://marketplace.visualstudio.com/manage/publishers/hew-lang),
+   open Trusted Publishing and create a policy with these values.
 
-   This yields issuer `https://token.actions.githubusercontent.com`, subject
-   `repo:hew-lang/vscode-hew:environment:vs-marketplace` and audience
-   `api://AzureADTokenExchange`.
-4. **Create the environment.** GitHub → vscode-hew → Settings → Environments
-   → New environment `vs-marketplace`:
-   - Required reviewers: yourself. Leave "Prevent self-review" off.
-   - Deployment branches and tags: Selected branches and tags; add tag rule
-     `v*` and branch rule `main`.
-   - Environment variables: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`,
-     `AZURE_SUBSCRIPTION_ID` with the values from step 1.
-5. **Read the identity's Marketplace ID.** Actions → Release → Run workflow,
-   mode `identity`; approve the deployment. The run summary shows the ID.
-6. **Add it to the publisher.**
-   [Publisher management](https://marketplace.visualstudio.com/manage/publishers/hew-lang)
-   → Members → Add → paste the ID → role **Contributor**.
-7. **Restrict release tags.** Settings → Rules → Rulesets → New tag ruleset,
-   target `v*`, restrict creations, updates and deletions to administrators.
-8. **Dry run.** Actions → Release → Run workflow, mode `package`: tests and
-   all five packages, no publish.
-9. Revoke any remaining Marketplace PAT for `hew-lang`.
+   | Field | Value |
+   | --- | --- |
+   | Policy name | Hew release workflow |
+   | Repository owner | `hew-lang` |
+   | Repository | `vscode-hew` |
+   | Workflow | `release.yml` |
+   | Environment | `vs-marketplace` |
+
+3. In GitHub Actions, run **Release** from `main` with mode `verify` and
+   approve the `vs-marketplace` deployment. The check confirms that Marketplace
+   accepts the workflow identity without uploading an extension.
+4. Protect the `v*` release tags with a ruleset that restricts creation,
+   updates and deletion to release administrators.
+5. Run **Release** with mode `package` to test and stage all four VSIX files.
 
 ## Releasing
 
-Bump `version` in `package.json`, update `CHANGELOG.md`, push the commit and a
-`v<version>` tag on it, then approve the `vs-marketplace` deployment. The
-publish step first runs `vsce verify-pat --azure-credential hew-lang`, so a
-missing publisher membership fails before anything is uploaded.
+Bump the version in `package.json` and `package-lock.json`, update
+`CHANGELOG.md` and merge the release commit. Push a matching `v<version>` tag
+and approve the `vs-marketplace` deployment. The workflow bundles `linux-x64`,
+`linux-arm64`, `darwin-arm64` and `win32-x64` before publishing. Verify the new
+version on the [extension listing](https://marketplace.visualstudio.com/items?itemName=hew-lang.hew-lang).
 
-To bundle a newer Hew SDK, replace `hew-release.sha256` with that
-release's lines from its `checksums.txt` (the five archives other than
-FreeBSD).
+To bundle a newer Hew SDK, update `hew-release.sha256` from the release's
+`checksums.txt` for the platform archives.
