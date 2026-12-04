@@ -6,6 +6,9 @@
 /// doc comment
 // <- comment.line.documentation.hew
 
+//// four slashes make a plain comment
+// <- comment.line.double-slash.hew
+
 /* block comment */
 // <- comment.block.hew
 
