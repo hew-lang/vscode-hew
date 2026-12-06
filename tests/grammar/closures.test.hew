@@ -39,4 +39,4 @@ let lor = a || b;
 // -- Negative guard: bitwise-or pipe must NOT be a closure (grammar.ebnf:236) --
 
 let bor = a | b;
-//          ^ punctuation.separator.pipe.hew
+//          ^ keyword.operator.bitwise.hew

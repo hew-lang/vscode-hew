@@ -6,18 +6,18 @@ machine Delivery {
     parallel state Working {
 //  ^^^^^^^^ variable.language.contextual.hew
         region payment {
-//      ^^^^^^ variable.language.contextual.hew
+//      ^^^^^^ -variable.language.contextual.hew
             state Waiting { count: i64; }
             initial Waiting { count: 0 };
-//          ^^^^^^^ variable.language.contextual.hew
+//          ^^^^^^^ -variable.language.contextual.hew
             final state Paid;
-//          ^^^^^ variable.language.contextual.hew
+//          ^^^^^ -variable.language.contextual.hew
         }
         region stock { initial state Empty; final state Reserved; }
     }
     final state Finished;
     on Send: Ready => Working history reenter;
-//                            ^^^^^^^ variable.language.contextual.hew
+//                            ^^^^^^^ -variable.language.contextual.hew
     on completion: Working => Finished;
 //     ^^^^^^^^^^ variable.language.contextual.hew
     always: Ready => Finished when false;

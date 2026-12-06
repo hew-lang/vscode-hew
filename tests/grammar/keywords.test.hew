@@ -39,11 +39,17 @@ select {
 after 100ms {
 // <- keyword.control.hew
 
-// `from` is the select-arm source clause, so no grammar rule colours it by
-// spelling; the language server colours it where the parser reads it.
+// `from` is the select-arm source clause: a keyword where an arm arrow follows
+// on the line, an ordinary name elsewhere.
 let from = 1;
-//  ^^^^ -keyword.control.hew
+//  ^^^^ -keyword.control.select.hew
 //  ^^^^ -variable.language.contextual.hew
+
+    value from rx.recv() => value,
+//        ^^^^ keyword.control.select.hew
+
+fn from(source: i64) -> i64 { source }
+// ^^^^ -keyword.control.select.hew
 
 await task
 // <- keyword.control.hew
@@ -117,10 +123,10 @@ record Point {
 export fn world() {
 // <- -variable.language.contextual.hew
 
-// `pool` marks a supervisor child-pool declaration but is contextual, not a
-// reserved strategy constant — an ordinary identifier everywhere else.
+// `pool` marks a supervisor child-pool declaration only at its clause; an
+// everyday name like it is left to the language server, which sees the clause.
 pool
-// <- variable.language.contextual.hew
+// <- -variable.language.contextual.hew
 
 // -- Other keywords --
 

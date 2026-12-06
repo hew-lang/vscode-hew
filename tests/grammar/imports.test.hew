@@ -19,10 +19,10 @@ import a.b.{X, Y as Z};
 //                  ^ entity.name.type.hew
 //                   ^ punctuation.section.selection.end.hew
 
-// -- Selection scope is import-only; this invalid expression stays ordinary punctuation --
+// -- Selection scope is import-only; in this invalid expression the dot is an ordinary operator --
 
 let invalid = value.{Name};
-//                 ^ punctuation.separator.dot.hew
+//                 ^ keyword.operator.other.hew
 //                  ^ - meta.import.selection.hew
 //                   ^^^^ - meta.import.selection.hew
 

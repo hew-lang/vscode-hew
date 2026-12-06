@@ -109,10 +109,10 @@ fn process(self, msg: Message) -> Result {
 //   ^ punctuation.separator.colon.hew
 
 a | b
-//^ punctuation.separator.pipe.hew
+//^ keyword.operator.bitwise.hew
 
 a & b
-//^ punctuation.separator.ampersand.hew
+//^ keyword.operator.bitwise.hew
 
 let x = 5;
 //       ^ punctuation.terminator.semicolon.hew

@@ -151,12 +151,14 @@ describe('Grammar structure', () => {
     expect(pointerRule.match).not.toMatch(/var/)
   })
 
-  it('includes initial in contextual identifiers', () => {
+  it('leaves everyday contextual words to the language server', () => {
     const contextualPattern = grammar.repository.variables.patterns.find(
       (p: any) => p.name === 'variable.language.contextual.hew'
     )
     expect(contextualPattern).toBeDefined()
-    // initial is a real machine contextual keyword (eat_machine_kw, parser:979-998)
-    expect(contextualPattern.match).toMatch(/\binitial\b/)
+    // `initial` is syntax only inside a machine compound state; coloured by
+    // spelling it would mark every variable of that name.
+    expect(contextualPattern.match).not.toMatch(/\binitial\b/)
+    expect(contextualPattern.match).toMatch(/\bwired_to\b/)
   })
 })

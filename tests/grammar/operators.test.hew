@@ -31,33 +31,33 @@ x >= y
 //^^ keyword.operator.comparison.hew
 
 a << b
-//^^ keyword.operator.bitwise.shift.hew
+//^^ keyword.operator.bitwise.hew
 
 a >> b
-//^^ keyword.operator.bitwise.shift.hew
+//^^ keyword.operator.bitwise.hew
 
 // -- Compound assignment --
 
 x += 1
-//^^ keyword.operator.assignment.compound.hew
+//^^ keyword.operator.assignment.hew
 
 x -= 1
-//^^ keyword.operator.assignment.compound.hew
+//^^ keyword.operator.assignment.hew
 
 x *= 2
-//^^ keyword.operator.assignment.compound.hew
+//^^ keyword.operator.assignment.hew
 
 x /= 2
-//^^ keyword.operator.assignment.compound.hew
+//^^ keyword.operator.assignment.hew
 
 x %= 3
-//^^ keyword.operator.assignment.compound.hew
+//^^ keyword.operator.assignment.hew
 
 x <<= 2
-//^^^ keyword.operator.assignment.compound.hew
+//^^^ keyword.operator.assignment.hew
 
 x >>= 2
-//^^^ keyword.operator.assignment.compound.hew
+//^^^ keyword.operator.assignment.hew
 
 // -- Assignment --
 
@@ -67,7 +67,7 @@ x = 5
 // -- Error propagation --
 
 result?
-//    ^ keyword.operator.question.hew
+//    ^ keyword.operator.optional.hew
 
 // -- Logical operators --
 
@@ -80,21 +80,21 @@ x || y
 // -- Logical not --
 
 !valid
-// <- keyword.operator.not.hew
+// <- keyword.operator.logical.hew
 
 // -- Bitwise / wrapping operators --
 
 a ^ b
-//^ keyword.operator.bitwise.xor.hew
+//^ keyword.operator.bitwise.hew
 
 a &+ b
-//^^ keyword.operator.wrapping.hew
+//^^ keyword.operator.arithmetic.hew
 
 a &- b
-//^^ keyword.operator.wrapping.hew
+//^^ keyword.operator.arithmetic.hew
 
 a &* b
-//^^ keyword.operator.wrapping.hew
+//^^ keyword.operator.arithmetic.hew
 
 // -- Removed operators --
 
@@ -117,7 +117,12 @@ std.io
 // -- Optional default --
 
 x ?? y
-//^^ keyword.operator.coalesce.hew
+//^^ keyword.operator.optional.hew
 
 value?
-//   ^ keyword.operator.question.hew
+//   ^ keyword.operator.optional.hew
+
+// -- Optional chaining --
+
+reading?.value
+//     ^^ keyword.operator.optional.hew

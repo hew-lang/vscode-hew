@@ -6,7 +6,7 @@ machine TcpState {
 // <- keyword.control.machine.hew
 
     events {
-//  ^^^^^^ variable.language.contextual.hew
+//  ^^^^^^ -variable.language.contextual.hew
 
         Connect;
         Data { payload: string; }
@@ -55,5 +55,5 @@ machine TcpState {
 //  ^^^^ variable.language.contextual.hew
 
     default { state }
-//  ^^^^^^^ variable.language.contextual.hew
+//  ^^^^^^^ -variable.language.contextual.hew
 }
