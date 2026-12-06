@@ -79,8 +79,8 @@ let v: Vec = items
 let m: HashMap = entries
 //     ^^^^^^^ storage.type.generic.hew
 
-let a: Arc = shared
-//     ^^^ storage.type.generic.hew
+let a: Rc = shared
+//     ^^ storage.type.generic.hew
 
 // -- Former built-in names remain ordinary user type names --
 

@@ -39,8 +39,11 @@ select {
 after 100ms {
 // <- keyword.control.hew
 
-from source {
-// <- keyword.control.hew
+// `from` is the select-arm source clause, so no grammar rule colours it by
+// spelling; the language server colours it where the parser reads it.
+let from = 1;
+//  ^^^^ -keyword.control.hew
+//  ^^^^ -variable.language.contextual.hew
 
 await task
 // <- keyword.control.hew
@@ -110,8 +113,9 @@ record Point {
 
 // -- Contextual identifiers --
 
+// `export` is syntax only inside an attribute, so it stays an ordinary name here.
 export fn world() {
-// <- variable.language.contextual.hew
+// <- -variable.language.contextual.hew
 
 // `pool` marks a supervisor child-pool declaration but is contextual, not a
 // reserved strategy constant — an ordinary identifier everywhere else.

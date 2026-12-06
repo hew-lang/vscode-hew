@@ -25,7 +25,7 @@ let step: fn[suspends]() -> i64;
 let identity = |<T: Eq, U: Clone> value: T, other: U| -> T { value };
 //              ^ punctuation.definition.type-parameters.begin.hew
 //               ^ entity.name.type.hew
-//                  ^^ entity.name.type.hew
+//                  ^^ storage.type.trait.hew
 //                              ^ punctuation.definition.type-parameters.end.hew
 //                                ^^^^^ variable.parameter.hew
 let apply: fn[clone]<T: Eq>(T) -> T;
