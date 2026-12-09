@@ -1,5 +1,14 @@
 # Change Log
 
+## [1.12.0] - 2026-12-08
+
+### Changed
+
+- Bundle Hew v0.12.0 for Linux x64 and arm64, macOS arm64, and Windows x64.
+- Generate TextMate syntax highlighting from the compiler's syntax data, including range patterns, wrapping operators and contextual keywords.
+- Colour identifiers from type-checker resolutions, including type parameters, variant patterns and spawn targets. Semantic highlighting remains available across syntax errors.
+- Untyped integer arithmetic in a float context now uses floating point. Temporaries end with their statement, and deferred writes from `var self` methods reach the caller. See the [Hew 0.12.0 migration guide](https://github.com/hew-lang/hew/releases/tag/v0.12.0) for the full list of changes.
+
 ## [1.11.3] - 2026-12-02
 
 ### Changed
