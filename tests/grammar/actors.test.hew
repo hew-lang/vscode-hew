@@ -40,3 +40,10 @@ spawn Counter { count: 0 }
 
     move || {
 //  ^^^^ keyword.actor.hew
+
+pub interface Store: Reader + Writer {}
+//  ^^^^^^^^^ keyword.actor.hew
+//            ^^^^^ entity.name.type.actor.hew
+
+let interface = 42;
+//  ^^^^^^^^^ - keyword.actor.hew
