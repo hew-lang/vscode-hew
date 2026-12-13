@@ -1,10 +1,10 @@
 # Change Log
 
-## [1.13.0] - 2026-12-12
+## [1.13.0] - 2026-12-13
 
 ### Changed
 
-- Bundle Hew 0.13.0 for Linux x64 and arm64, macOS arm64 and Windows x64.
+- Bundle Hew 0.13.1 for Linux x64 and arm64, macOS arm64 and Windows x64.
 - Highlight actor interfaces, their composed contracts and receive signatures.
 - Check editor fixtures with the bundled compiler, including the diagnostic codes for type mismatches, undefined variables and incomplete matches.
 
