@@ -83,6 +83,13 @@ jobs:
           TARGET: ${{ matrix.target }}
         run: scripts/stage-hew-sdk.sh "$TARGET"
 
+      - name: Check editor fixtures against the bundled compiler
+        if: matrix.target == 'linux-x64'
+        run: |
+          HEW_COMPILER="$PWD/sdk/bin/hew" npm run check:fixtures
+          HEW_TEST_SDK="$PWD/sdk" HEW_TEST_COMPILER="$PWD/sdk/bin/hew" \
+            npx vitest run tests/sdk-consumer.test.ts tests/test-protocol.test.ts
+
       - name: Package
         env:
           TARGET: ${{ matrix.target }}

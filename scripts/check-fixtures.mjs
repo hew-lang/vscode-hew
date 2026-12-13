@@ -14,15 +14,15 @@ export const fixtureExpectations = {
     kind: 'diagnostic',
     diagnostics: [
       {
-        code: 'Mismatch',
+        code: 'E_TYPE_MISMATCH',
         message: 'type mismatch: expected `i64`, found `string`',
       },
       {
-        code: 'UndefinedVariable',
+        code: 'E_UNDEFINED_VARIABLE',
         message: 'undefined variable `nonexistent_var`',
       },
       {
-        code: 'NonExhaustiveMatch',
+        code: 'E_NON_EXHAUSTIVE_MATCH',
         message: 'non-exhaustive match: missing None',
       },
     ],
