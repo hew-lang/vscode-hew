@@ -1,5 +1,11 @@
 # Change Log
 
+## [1.14.0] - 2026-12-15
+
+### Changed
+
+- Bundle the Hew 0.14.0 compiler and language server for Linux x64 and arm64, macOS arm64 and Windows x64.
+
 ## [1.13.0] - 2026-12-13
 
 ### Changed
