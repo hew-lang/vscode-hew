@@ -70,21 +70,24 @@
         },
         {
           "name": "comment.line.documentation.hew",
-          "match": "///.*$"
+          "match": "///(?!/).*$"
         },
         {
           "name": "comment.line.double-slash.hew",
           "match": "//.*$"
         },
         {
-          "name": "comment.block.hew",
-          "begin": "/\\*",
-          "end": "\\*/",
-          "patterns": [
-            {
-              "include": "#comments"
-            }
-          ]
+          "include": "#block-comment"
+        }
+      ]
+    },
+    "block-comment": {
+      "name": "comment.block.hew",
+      "begin": "/\\*",
+      "end": "\\*/",
+      "patterns": [
+        {
+          "include": "#block-comment"
         }
       ]
     },
