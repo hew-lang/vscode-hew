@@ -3,10 +3,22 @@
 // line comment
 // <- comment.line.double-slash.hew
 
+//! inner doc comment
+// <- comment.line.documentation.inner.hew
+
+///
+// <- comment.line.documentation.hew
+
 /// doc comment
 // <- comment.line.documentation.hew
 
+///! item doc starting with bang
+// <- comment.line.documentation.hew
+
 //// four slashes make a plain comment
+// <- comment.line.double-slash.hew
+
+///// five slashes make a plain comment
 // <- comment.line.double-slash.hew
 
 /* block comment */
@@ -14,3 +26,7 @@
 
 /* nested /* block */ comment */
 // <- comment.block.hew
+
+/* //// */ fn after_block_comment() {}
+// ^^^^^^^ comment.block.hew
+//         ^^ keyword.declaration.hew
