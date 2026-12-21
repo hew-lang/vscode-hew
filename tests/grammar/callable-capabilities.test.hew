@@ -41,3 +41,6 @@ let text = "|<T> value: T|";
 //          ^^^ -meta.type.parameters.hew
 // |<T> value: T|
 // ^^^^^^^^^^^^^ -meta.type.parameters.hew
+let filter: fn[nowait, send](PeerInfo) -> bool;
+//             ^^^^^^ keyword.callable-capability.hew
+//                     ^^^^ keyword.callable-capability.hew

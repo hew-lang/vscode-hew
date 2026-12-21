@@ -72,7 +72,7 @@ try {
 //^^^^^ invalid.removed.hew
 
 race {
-// <- keyword.control.hew
+// <- keyword.other.hew
 
 foreign {
 // <- invalid.removed.hew
@@ -160,7 +160,7 @@ rest_for_one
 // <- constant.language.strategy.hew
 
 simple_one_for_one
-// <- constant.language.strategy.hew
+// <- keyword.other.hew
 
 permanent
 // <- constant.language.strategy.hew
@@ -170,3 +170,6 @@ transient
 
 temporary
 // <- constant.language.strategy.hew
+
+with (TENANT: 42) {
+// <- keyword.control.hew
