@@ -28,6 +28,14 @@ describe('LSP wiring', () => {
     expect(clientOptions.outputChannel).toBe(outputChannel)
   })
 
+  it('sends the cost inlay hint setting at start-up and syncs the hew section', () => {
+    const off = createLspWiring('/tmp/hew', undefined).clientOptions
+    expect(off.initializationOptions).toEqual({ hew: { inlayHints: { costs: false } } })
+    expect(off.synchronize).toEqual({ configurationSection: 'hew' })
+    const on = createLspWiring('/tmp/hew', undefined, { costInlayHints: true }).clientOptions
+    expect(on.initializationOptions).toEqual({ hew: { inlayHints: { costs: true } } })
+  })
+
   it('passes --pkg-path arg when pkgPath option is provided', () => {
     const outputChannel = { appendLine: () => {} } as any
     const { serverOptions } = createLspWiring('/tmp/hew', outputChannel, {

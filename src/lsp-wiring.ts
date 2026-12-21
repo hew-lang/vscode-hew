@@ -9,6 +9,8 @@ export const HEW_DOCUMENT_SELECTOR: LanguageClientOptions['documentSelector'] = 
 export interface LspWiringOptions {
     /** Extra package search directory (mirrors `hew check --pkg-path`). */
     pkgPath?: string;
+    /** Show compiler cost inlay hints (`hew.inlayHints.costs`). */
+    costInlayHints?: boolean;
     mapDefinitionUri?: (uri: vscode.Uri) => vscode.Uri;
 }
 
@@ -28,6 +30,10 @@ export function createLspWiring(
         clientOptions: {
             documentSelector: HEW_DOCUMENT_SELECTOR,
             outputChannel,
+            // The server reads `hew.inlayHints.costs` at start-up and from each
+            // `workspace/didChangeConfiguration` for the `hew` section.
+            initializationOptions: { hew: { inlayHints: { costs: options.costInlayHints ?? false } } },
+            synchronize: { configurationSection: 'hew' },
             middleware: options.mapDefinitionUri ? {
                 async provideDefinition(document, position, token, next) {
                     const definition = await next(document, position, token);

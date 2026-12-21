@@ -80,6 +80,11 @@
           "default": "",
           "description": "Path to the hew executable used for `hew lsp`. If empty, searches trusted workspace target/ directories, PATH, and the bundled SDK. In Restricted Mode, workspace values are ignored."
         },
+        "hew.inlayHints.costs": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show inlay hints for the copies, retains, releases and closes the compiler inserts on each line."
+        },
         "hew.formatterPath": {
           "type": "string",
           "default": "",

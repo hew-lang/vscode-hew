@@ -58,7 +58,9 @@ export function activate(context: vscode.ExtensionContext) {
             const config = vscode.workspace.getConfiguration('hew');
             const pkgPath = config.get<string>('pkgPath', '').trim() || undefined;
             const { serverOptions, clientOptions } = createLspWiring(compiler, outputChannel, {
-                pkgPath, mapDefinitionUri: uri => analysis.definitionUri(uri),
+                pkgPath,
+                costInlayHints: config.get<boolean>('inlayHints.costs', false),
+                mapDefinitionUri: uri => analysis.definitionUri(uri),
             });
             const next = new HewLanguageClient('hewLanguageServer', 'Hew Language Server', serverOptions, clientOptions);
             client = next;
