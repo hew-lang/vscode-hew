@@ -72,7 +72,7 @@ try {
 //^^^^^ invalid.removed.hew
 
 race {
-// <- keyword.other.hew
+// <- invalid.removed.hew
 
 foreign {
 // <- invalid.removed.hew
@@ -160,7 +160,7 @@ rest_for_one
 // <- constant.language.strategy.hew
 
 simple_one_for_one
-// <- keyword.other.hew
+// <- invalid.removed.hew
 
 permanent
 // <- constant.language.strategy.hew

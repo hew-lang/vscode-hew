@@ -74,14 +74,15 @@ describe('Grammar structure', () => {
 
   it('marks rejected keywords as invalid.removed.hew, not keyword.reserved.hew', () => {
     const allPatterns = grammar.repository.keywords.patterns
-    // try/catch/foreign are rejected by the parser with migration diagnostics
-    const removedPattern = allPatterns.find(
-      (p: any) => p.name === 'invalid.removed.hew'
-    )
-    expect(removedPattern).toBeDefined()
-    expect(removedPattern.match).toMatch(/\btry\b/)
-    expect(removedPattern.match).toMatch(/\bcatch\b/)
-    expect(removedPattern.match).toMatch(/\bforeign\b/)
+    // The parser answers each of these with a migration diagnostic; race and
+    // simple_one_for_one come from the compiler's retired keyword category.
+    const removed = allPatterns
+      .filter((p: any) => p.name === 'invalid.removed.hew')
+      .map((p: any) => p.match)
+      .join('|')
+    for (const word of ['try', 'catch', 'foreign', 'race', 'simple_one_for_one']) {
+      expect(removed).toMatch(new RegExp(`\\b${word}\\b`))
+    }
     // must NOT be labelled as merely reserved
     const reservedPattern = allPatterns.find(
       (p: any) => p.name === 'keyword.reserved.hew'
