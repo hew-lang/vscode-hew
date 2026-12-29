@@ -1,5 +1,20 @@
 # Change Log
 
+## [1.15.0] - Unreleased
+
+### Added
+
+- The `hew.inlayHints.costs` setting shows the copies, retains, releases and closes the compiler inserts on each line.
+
+### Changed
+
+- Bundle the Hew 0.15.0 compiler and language server for Linux x64 and arm64, macOS arm64 and Windows x64. Programs written for 0.14.0 may need changes: see the [Hew 0.15.0 migration guide](https://github.com/hew-lang/hew/releases/tag/v0.15.0).
+- Highlight the 0.15.0 syntax: `with` metadata scopes and the `nowait` and `send` callable capabilities. Keywords Hew has retired, such as `race`, are marked as removed.
+
+### Fixed
+
+- Comments that start with four or more slashes are coloured as plain comments, not documentation.
+
 ## [1.14.0] - 2026-12-15
 
 ### Changed
