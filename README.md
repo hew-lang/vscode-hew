@@ -122,6 +122,8 @@ packages every platform with the Hew SDK pinned in
 | `hew.debugger.hewPath` | `""` | Path to the `hew` compiler used for debug builds. If empty, uses `hew.lsp.serverPath` or the same trusted SDK search. |
 | `hew.allowUntrustedWorkspaceBinaries` | `false` | Allows auto-detecting workspace `target/release` and `target/debug` binaries even in Restricted Mode. Set this in user settings only when you explicitly trust those workspace binaries. |
 
+Changing the server path or package path restarts the language server. After installing or rebuilding Hew, run **Hew: Restart Language Server** or click **Hew** in the status bar.
+
 Workspace-built `hew` binaries are only auto-selected in trusted workspaces by default. In Restricted Mode, trust the workspace or set `hew.allowUntrustedWorkspaceBinaries` in user settings to opt in.
 
 ## Debugging

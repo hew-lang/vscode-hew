@@ -1,5 +1,16 @@
 # Change Log
 
+## [Unreleased]
+
+### Added
+
+- **Hew: Restart Language Server**, also on the status bar item. The server restarts by itself when its path or package path changes.
+- Enter continues a `///` or `//!` documentation comment.
+
+### Changed
+
+- Formatting a file with syntax errors leaves a note in the status bar instead of an error message, so format on save stays quiet while you type.
+
 ## [1.14.0] - 2026-12-15
 
 ### Changed

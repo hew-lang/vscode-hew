@@ -8,7 +8,7 @@ import {
 import { discoverBinaryPath, BinaryLookupResult } from './binary-discovery';
 import { createLspWiring } from './lsp-wiring';
 import { HewLanguageClient } from './hew-language-client';
-import { formatWithCompiler } from './compiler-formatter';
+import { formatWithCompiler, isSourceRefused } from './compiler-formatter';
 import { HewDebugSession } from './debug/hew-debug-session';
 import { checkBackendAvailability, DebuggerBackendPreference } from './debug/mi-backend';
 import { HewActorsProvider, ActorTreeItem } from './debug/actors-tree-view';
@@ -19,6 +19,8 @@ import { LiveAnalysis } from './live-analysis';
 
 let client: LanguageClient | undefined;
 const ALLOW_UNTRUSTED_WORKSPACE_BINARIES_SETTING = 'hew.allowUntrustedWorkspaceBinaries';
+/** Settings that choose the server or its command line. */
+const SERVER_SETTINGS = ['hew.lsp.serverPath', 'hew.pkgPath', ALLOW_UNTRUSTED_WORKSPACE_BINARIES_SETTING];
 const blockedWorkspaceBinaryWarnings = new Set<string>();
 
 export function activate(context: vscode.ExtensionContext) {
@@ -30,7 +32,8 @@ export function activate(context: vscode.ExtensionContext) {
 
     const statusBar = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left);
     statusBar.text = '$(zap) Hew';
-    statusBar.tooltip = 'Hew Language Server';
+    statusBar.tooltip = 'Hew Language Server (click to restart)';
+    statusBar.command = 'hew.restartServer';
     context.subscriptions.push(statusBar);
 
     // Register document formatter
@@ -41,14 +44,6 @@ export function activate(context: vscode.ExtensionContext) {
             }
         })
     );
-
-    const serverPathResult = findBinaryPath(
-        'lsp.serverPath',
-        'hew',
-        context.extensionPath,
-        outputChannel
-    );
-    const serverPath = serverPathResult.path;
 
     function selectCompiler(compiler: string): Promise<LanguageClient> {
         const job = clientJobs.then(async () => {
@@ -67,7 +62,7 @@ export function activate(context: vscode.ExtensionContext) {
             selectedCompiler = undefined;
             features.push(next.onDidChangeState(({ newState }) => {
                 statusBar.text = newState === State.Running ? '$(zap) Hew' : '$(warning) Hew';
-                statusBar.tooltip = newState === State.Running ? `Hew Language Server: ${compiler}` : 'Hew Language Server stopped';
+                statusBar.tooltip = newState === State.Running ? `Hew Language Server: ${compiler} (click to restart)` : 'Hew Language Server stopped (click to restart)';
             }));
             try {
                 await next.start();
@@ -88,17 +83,36 @@ export function activate(context: vscode.ExtensionContext) {
     const analysis = new LiveAnalysis(context, selectCompiler);
     registerLiveExecution(context, analysis);
     context.subscriptions.push({ dispose: () => { for (const feature of features.splice(0)) feature.dispose(); } });
-    if (serverPath) {
-        void selectCompiler(serverPath).catch(error => {
+    /** Look for the compiler again and start its language server afresh. */
+    async function startServer(): Promise<void> {
+        const found = findBinaryPath('lsp.serverPath', 'hew', context.extensionPath, outputChannel);
+        if (!found.path) {
+            statusBar.text = '$(warning) Hew';
+            statusBar.tooltip = 'hew not found (formatter still available)';
+            outputChannel.appendLine('hew not found. LSP features are disabled until it is installed.');
+            void vscode.window.showWarningMessage(getMissingBinaryMessage('hew', 'hew.lsp.serverPath', found));
+            return;
+        }
+        selectedCompiler = undefined;
+        try {
+            await selectCompiler(found.path);
+        } catch (error) {
             outputChannel.appendLine(`Failed to start hew lsp: ${String(error)}`);
             void vscode.window.showErrorMessage(`Hew LSP failed to start: ${String(error)}`);
-        });
-    } else {
-        statusBar.text = '$(warning) Hew';
-        statusBar.tooltip = 'hew not found (formatter still available)';
-        outputChannel.appendLine('hew not found. LSP features are disabled until it is installed.');
-        void vscode.window.showWarningMessage(getMissingBinaryMessage('hew', 'hew.lsp.serverPath', serverPathResult));
+        }
     }
+    context.subscriptions.push(
+        vscode.commands.registerCommand('hew.restartServer', async () => {
+            await analysis.clear();
+            await startServer();
+        }),
+        vscode.workspace.onDidChangeConfiguration(event => {
+            if (SERVER_SETTINGS.some(setting => event.affectsConfiguration(setting))) {
+                void vscode.commands.executeCommand('hew.restartServer');
+            }
+        })
+    );
+    void startServer();
 
     statusBar.show();
 
@@ -179,7 +193,13 @@ function formatDocument(
         return [vscode.TextEdit.replace(fullRange, stdout)];
     }, error => {
         outputChannel.appendLine(`hew fmt error: ${error.message}`);
-        vscode.window.showErrorMessage(`hew fmt failed: ${error.message}`);
+        // The editor already marks the errors, and with format on save a
+        // half-written file would raise a message at every save.
+        if (isSourceRefused(error)) {
+            vscode.window.setStatusBarMessage('Hew: not formatted, the file has syntax errors', 5000);
+        } else {
+            vscode.window.showErrorMessage(`hew fmt failed: ${error.message}`);
+        }
         return [];
     });
 }

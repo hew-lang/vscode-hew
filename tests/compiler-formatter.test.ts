@@ -25,7 +25,7 @@ vi.mock('child_process', async () => {
     };
 });
 
-import { formatWithCompiler } from '../src/compiler-formatter';
+import { formatWithCompiler, isSourceRefused } from '../src/compiler-formatter';
 
 let fixtureDir: string;
 beforeAll(() => { fixtureDir = mkdtempSync(join(tmpdir(), 'hew-formatter-')); });
@@ -91,5 +91,11 @@ describe('compiler formatting process', () => {
         `);
         await expect(formatWithCompiler(compiler, ' \n\t')).resolves.toBe('');
         expect(executions.children.at(-1)?.exitCode).toBe(0);
+    });
+
+    it('tells a syntax error from a formatter that cannot run', () => {
+        expect(isSourceRefused(new Error('<stdin>:4:4: error[E_UNEXPECTED_TOKEN]: expected identifier, found `(`\n 4 | fn (\n'))).toBe(true);
+        expect(isSourceRefused(new Error('spawn hew ENOENT'))).toBe(false);
+        expect(isSourceRefused(new Error('error: unexpected argument --stdin'))).toBe(false);
     });
 });
