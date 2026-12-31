@@ -33,6 +33,14 @@
   },
   "onEnterRules": [
     {
+      "beforeText": "^\\s*///(?!/).*\\S.*$",
+      "action": { "indent": "none", "appendText": "/// " }
+    },
+    {
+      "beforeText": "^\\s*//!.*\\S.*$",
+      "action": { "indent": "none", "appendText": "//! " }
+    },
+    {
       "beforeText": "^.*\\{\\s*$",
       "afterText": "^\\s*\\}",
       "action": { "indent": "indentOutdent", "appendText": "" }

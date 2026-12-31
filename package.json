@@ -233,6 +233,10 @@
     },
     "commands": [
       {
+        "command": "hew.restartServer",
+        "title": "Hew: Restart Language Server"
+      },
+      {
         "command": "hew.debug.breakOnReceive",
         "title": "Break on Receive",
         "category": "Hew Debug"

@@ -1,5 +1,16 @@
 # Change Log
 
+## [1.15.1] - Unreleased
+
+### Added
+
+- **Hew: Restart Language Server**, also on the status bar item. The server restarts by itself when its path or package path changes.
+- Enter continues a `///` or `//!` documentation comment.
+
+### Changed
+
+- Formatting a file with syntax errors leaves a note in the status bar instead of an error message, so format on save stays quiet while you type.
+
 ## [1.15.0] - 2026-12-31
 
 This is a pre-release with Hew 0.15.0-rc5. Choose **Switch to Pre-Release Version** in VS Code to get it.

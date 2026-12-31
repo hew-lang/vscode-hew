@@ -34,3 +34,8 @@ export async function formatWithCompiler(compilerPath: string, source: string): 
     }
     return result.value;
 }
+
+/** Whether the formatter refused the source itself, rather than failing to run. */
+export function isSourceRefused(error: Error): boolean {
+    return /^<stdin>:\d+:\d+: error\b/m.test(error.message);
+}
