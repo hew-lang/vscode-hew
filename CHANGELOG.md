@@ -11,6 +11,23 @@
 
 - Formatting a file with syntax errors leaves a note in the status bar instead of an error message, so format on save stays quiet while you type.
 
+## [1.15.0] - 2026-12-31
+
+This is a pre-release with Hew 0.15.0-rc5. Choose **Switch to Pre-Release Version** in VS Code to get it.
+
+### Added
+
+- The `hew.inlayHints.costs` setting shows the copies, retains, releases and closes the compiler inserts on each line.
+
+### Changed
+
+- Bundle the Hew 0.15.0 compiler and language server for Linux x64 and arm64, macOS arm64 and Windows x64. Programs written for 0.14.0 may need changes: see the [Hew 0.15.0 migration guide](https://github.com/hew-lang/hew/blob/v0.15.0-rc5/BREAKING.md#hew-0150).
+- Highlight the 0.15.0 syntax: `with` metadata scopes and the `nowait` and `send` callable capabilities. Keywords Hew has retired, such as `race`, are marked as removed.
+
+### Fixed
+
+- Comments that start with four or more slashes are coloured as plain comments, not documentation.
+
 ## [1.14.0] - 2026-12-15
 
 ### Changed
