@@ -53,7 +53,7 @@ fn test_lambda_actors() {
     let doubler = actor |x: i64| {
         println(x * 2);
     };
-    doubler.send(21).expect("delivery");
+    doubler(21).expect("delivery");
 }
 
 // For loop with range
