@@ -1,6 +1,8 @@
 # Change Log
 
-## [1.15.0] - Unreleased
+## [1.15.0] - 2026-12-31
+
+This is a pre-release with Hew 0.15.0-rc5. Choose **Switch to Pre-Release Version** in VS Code to get it.
 
 ### Added
 
@@ -8,7 +10,7 @@
 
 ### Changed
 
-- Bundle the Hew 0.15.0 compiler and language server for Linux x64 and arm64, macOS arm64 and Windows x64. Programs written for 0.14.0 may need changes: see the [Hew 0.15.0 migration guide](https://github.com/hew-lang/hew/releases/tag/v0.15.0).
+- Bundle the Hew 0.15.0 compiler and language server for Linux x64 and arm64, macOS arm64 and Windows x64. Programs written for 0.14.0 may need changes: see the [Hew 0.15.0 migration guide](https://github.com/hew-lang/hew/blob/v0.15.0-rc5/BREAKING.md#hew-0150).
 - Highlight the 0.15.0 syntax: `with` metadata scopes and the `nowait` and `send` callable capabilities. Keywords Hew has retired, such as `race`, are marked as removed.
 
 ### Fixed

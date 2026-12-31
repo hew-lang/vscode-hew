@@ -110,7 +110,9 @@ HEW_COMPILER=/path/to/hew npm run test:fixtures
 
 Push a `vX.Y.Z` tag matching `package.json`; `.github/workflows/release.yml`
 packages every platform with the Hew SDK pinned in
-`hew-release.sha256` and publishes after approval. See
+`hew-release.sha256` and publishes after approval. A build that bundles a Hew
+candidate (`-rcN`) is published as a pre-release; give the stable build that
+follows a higher version. See
 [docs/publishing.md](docs/publishing.md).
 
 ## Configuration
