@@ -1,5 +1,13 @@
 # Change Log
 
+## [1.15.3] - 2027-01-01
+
+The first stable version with Hew 0.15.0. It contains everything listed under 1.15.0, 1.15.1 and 1.15.2, which were pre-releases.
+
+### Changed
+
+- Bundle Hew 0.15.0: see its [release notes](https://github.com/hew-lang/hew/blob/v0.15.0/docs/releases/v0.15.0.md). Programs written for 0.14.0 may need changes, which the [migration guide](https://github.com/hew-lang/hew/blob/v0.15.0/BREAKING.md#hew-0150) lists.
+
 ## [1.15.2] - 2027-01-01
 
 This is a pre-release with Hew 0.15.0-rc8.
