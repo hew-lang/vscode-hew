@@ -1,5 +1,13 @@
 # Change Log
 
+## [1.15.2] - 2027-01-01
+
+This is a pre-release with Hew 0.15.0-rc8.
+
+### Changed
+
+- Bundle Hew 0.15.0-rc8. It fixes actors with a memory limit, and makes constants compute the values that a running program does: see its [release notes](https://github.com/hew-lang/hew/blob/v0.15.0-rc8/docs/releases/v0.15.0-rc8.md).
+
 ## [1.15.1] - 2027-01-01
 
 This is a pre-release with Hew 0.15.0-rc7.
