@@ -1,6 +1,8 @@
 # Change Log
 
-## [1.15.1] - Unreleased
+## [1.15.1] - 2027-01-01
+
+This is a pre-release with Hew 0.15.0-rc7.
 
 ### Added
 
@@ -9,6 +11,7 @@
 
 ### Changed
 
+- Bundle Hew 0.15.0-rc7. It fixes supervisor faults and checks certificates and package signatures more strictly: see its [release notes](https://github.com/hew-lang/hew/blob/v0.15.0-rc7/docs/releases/v0.15.0-rc7.md).
 - Formatting a file with syntax errors leaves a note in the status bar instead of an error message, so format on save stays quiet while you type.
 
 ## [1.15.0] - 2026-12-31
