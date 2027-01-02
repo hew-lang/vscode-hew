@@ -1,5 +1,13 @@
 # Change Log
 
+## [1.16.0] - 2027-01-02
+
+This is a pre-release with Hew 0.16.0-rc2.
+
+### Changed
+
+- Bundle Hew 0.16.0-rc2: see its [release notes](https://github.com/hew-lang/hew/blob/v0.16.0-rc2/docs/releases/v0.16.0-rc2.md). Programs written for 0.15.0 may need changes, which the [migration guide](https://github.com/hew-lang/hew/blob/v0.16.0-rc2/BREAKING.md) lists.
+
 ## [1.15.4] - 2027-01-02
 
 ### Changed
