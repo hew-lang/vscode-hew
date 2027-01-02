@@ -8,6 +8,12 @@ This is a pre-release with Hew 0.16.0-rc1.
 
 - Bundle Hew 0.16.0-rc1: see its [release notes](https://github.com/hew-lang/hew/blob/v0.16.0-rc1/docs/releases/v0.16.0-rc1.md). Programs written for 0.15.0 may need changes, which the [migration guide](https://github.com/hew-lang/hew/blob/v0.16.0-rc1/BREAKING.md) lists.
 
+## [1.15.4] - 2027-01-02
+
+### Changed
+
+- Bundle Hew 0.15.1, which fixes compiler errors on closures, arrays and enum cases, and how programs and supervised actors end: see its [release notes](https://github.com/hew-lang/hew/blob/v0.15.1/docs/releases/v0.15.1.md).
+
 ## [1.15.3] - 2027-01-01
 
 The first stable version with Hew 0.15.0. It contains everything listed under 1.15.0, 1.15.1 and 1.15.2, which were pre-releases.
